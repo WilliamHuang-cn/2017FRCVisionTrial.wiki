@@ -8,11 +8,23 @@ This section offers a way to allow RoboRIO communicating with the co-processor t
 
 ## Installing Python Serial Port Extension
 
-Installing Python Serial Port Extension
+Python Serial Port Extension, aka. pyserial, enables python code to access the serial port on Raspberrypi.
+
+### Install pyserial from pip
+
+### Install pyserial from source code
 
 ## Wiring Raspberrypi and RoboRIO
 
-Wiring Raspberrypi and RoboRIO
+To physically connect Raspberrypi and RoboRIO, you need to wire the following three pairs of pins on the two devices:
+
+* Ground pin (in this case, pin 6) on Raspberrypi to Ground pin on RoboRIO
+* UART-TXD pin (in this case, pin 8) on Raspberrypi to UART-RXD pin on RoboRIO MXP
+* UART-RXD pin (in this case, pin 10) on Raspberrypi to UART-TXD pin on RoboRIO MXP
+
+**Please notice that RXD pins are wired to TXD pins instead of other RXD pins, and vice versa.**
+
+There are also RXD, TXD, and ground pins in the RS232 port of the RoboRIO. However, the RS232 port is used for console output for RoboRIO, and may not be available when running the robot code. 
 
 ## Code running on Raspberrypi
 
