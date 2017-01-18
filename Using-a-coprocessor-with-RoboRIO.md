@@ -8,8 +8,16 @@ This section offers a way to allow RoboRIO communicating with the co-processor t
 
 #Installing Python Serial Port Extension
 
+asdfasdf
+
 #Wiring Raspberrypi and RoboRIO
+
+asdf
 
 #Code running on Raspberrypi
 
+asdf
+
 #Code running on RoboRIO
+
+asdfadf
