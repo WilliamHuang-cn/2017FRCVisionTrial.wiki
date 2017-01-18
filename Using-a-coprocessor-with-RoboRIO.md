@@ -28,8 +28,10 @@ There are also RXD, TXD, and ground pins in the RS232 port of the RoboRIO. Howev
 
 ## Code running on Raspberrypi
 
-Code running on Raspberrypi
+### Disable serial getty
+### Using pyserial
 
 ## Code running on RoboRIO
 
-Code running on RoboRIO
+### Setting up a serial port
+### Reading data from the serial port
