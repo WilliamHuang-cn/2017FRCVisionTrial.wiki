@@ -1,6 +1,6 @@
 Running vision processing code is expensive. It takes up a considerable amount of processing power of the RoboRIO. Therefore, some teams come up with ways to work around this problem: using a co-processor to do vision processing.
 
-An example project with demonstration code could be found [here](https://github.com/WilliamHuang-cn/2017FRCSerialCommunicationTest).
+Here is also a [demonstration code project](https://github.com/WilliamHuang-cn/2017FRCSerialCommunicationTest).
 
 # Communication between co-processor and RoboRIO
 
