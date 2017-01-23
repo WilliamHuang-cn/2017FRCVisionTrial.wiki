@@ -56,6 +56,19 @@ Use method `public byte[] read(final int count)` to read a fixed number of bytes
 
 ### Disable serial getty
 
-Before writing and running code on the Raspberrypi, you should disable the getty function on Raspberrypi which interferes with the Serial port. Doing this is a bit different on Pi2 from Pi3. Detailed explanation could be found [here]().
+Before writing and running code on the Raspberrypi, you should disable the getty function on Raspberrypi which interferes with the Serial port. 
+
+**Note: Doing this is a bit different on Pi2 from Pi3. Detailed explanation could be found [here](https://github.com/WilliamHuang-cn/2017FRCSerialCommunicationTest).**
 
 ### Using pyserial
+
+In your python code running on Raspberrypi, import the serial library:
+
+`import serial`
+
+To create an instance of serial port, use the following:
+
+`ser = serial.Serial('/dev/ttyAMA0')`
+
+Use `ser.open()` to open the serial port, and use `ser.write(MyData)` to transmit data to RoboRIO. Do not forget to use `ser.close()` to close the serial port after you finish transmitting. 
+
