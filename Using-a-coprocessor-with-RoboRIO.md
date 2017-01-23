@@ -4,7 +4,7 @@ Running vision processing code is expensive. It takes up a considerable amount o
 
 Communicating with the co-processor is mainly done through network, either by network tables or by sending TCP/UDP packages. These methods, however, has been found to have noticeable lagging. 
 
-This section offers a way to allow RoboRIO communicating with the co-processor through RS-232 serial port. In this example, a Raspberrypi 2 model B with Raspberrian is used, and library installation is done on Mac OSX. For other co-processors and operation system, the set up should be similar. 
+This section offers a way to allow RoboRIO communicating with the co-processor through RS-232 serial port. In this example, a Raspberrypi with Raspberrian is used, and library installation is done on Mac OSX. For other co-processors and operation system, the set up should be similar. 
 
 ## Installing Python Serial Port Extension
 
@@ -42,13 +42,20 @@ To physically connect Raspberrypi and RoboRIO, you need to wire the following th
 
 There are also RXD, TXD, and ground pins in the RS232 port of the RoboRIO. However, the RS232 port is used for console output for RoboRIO, and may not be available when running the robot code. 
 
-## Code running on Raspberrypi
-
-### Disable serial getty
-### Using pyserial
-
 ## Code running on RoboRIO
 
 ### Setting up a serial port
+
+You should be able to use the SerialPort class from WPILib. You should be able to create the instance by calling constructor `SerialPort(final int baudRate, Port port)`. The port should be set to `SerialPort.Port.kMXP`, and `baudRate` should be consistent with that set on the Raspberrypi. 
+
 ### Reading data from the serial port
-***
+
+Use method `public byte[] read(final int count)` to read a fixed number of bytes, and use method `toString()` to turn the bytes into a string.
+
+## Code running on Raspberrypi
+
+### Disable serial getty
+
+Before writing and running code on the Raspberrypi, you should disable the getty function on Raspberrypi which interferes with the Serial port. Doing this is a bit different on Pi2 from Pi3. Detailed explanation could be found [here]().
+
+### Using pyserial
