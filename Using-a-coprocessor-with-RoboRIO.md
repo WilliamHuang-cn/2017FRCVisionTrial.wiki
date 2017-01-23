@@ -4,7 +4,7 @@ Running vision processing code is expensive. It takes up a considerable amount o
 
 Communicating with the co-processor is mainly done through network, either by network tables or by sending TCP/UDP packages. These methods, however, has been found to have noticeable lagging. 
 
-This section offers a way to allow RoboRIO communicating with the co-processor through RS-232 serial port. In this example, a Raspberrypi 2 model B with Raspberrian is used. For other co-processors, the set up should be similar. 
+This section offers a way to allow RoboRIO communicating with the co-processor through RS-232 serial port. In this example, a Raspberrypi 2 model B with Raspberrian is used, and library installation is done on Mac OSX. For other co-processors and operation system, the set up should be similar. 
 
 ## Installing Python Serial Port Extension
 
@@ -12,7 +12,23 @@ Python Serial Port Extension, aka. pyserial, enables python code to access the s
 
 ### Install pyserial from pip
 
-### Install pyserial from source code
+It is assumed that you already have the latest pip installed.
+
+Run the following code in the console:
+
+`$ sudo pip install pyserial`
+
+### Install pyserial from release
+
+You could the latest pyserial release from [here](https://github.com/pyserial/pyserial).
+
+After you download the code, decompress the .zip file. In a console, change directory the decompressed folder:
+
+`$ cd <yourdir>/pyserial-3.2.1`
+
+Then run the following in the console:
+
+`$ sudo python setup.py install`
 
 ## Wiring Raspberrypi and RoboRIO
 
@@ -35,3 +51,4 @@ There are also RXD, TXD, and ground pins in the RS232 port of the RoboRIO. Howev
 
 ### Setting up a serial port
 ### Reading data from the serial port
+***
